@@ -1,0 +1,61 @@
+services:
+  # --- NUESTRO SERVICIO DE GO ---
+  app:
+    container_name: auth_service_app
+    build: . # "." significa: busca el Dockerfile en esta carpeta
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy # Espera a que la DB esté lista
+      redis:
+        condition: service_healthy # Espera a que Redis esté listo
+    networks:
+      - auth-network
+    # Pasamos las variables de entorno para que el contenedor las vea
+    # (Sobrescriben el .env si fuera necesario)
+    environment:
+      - DB_HOST=postgres
+      - REDIS_HOST=redis
+
+  # --- POSTGRES (Actualizado con Healthcheck) ---
+  postgres:
+    image: postgres:15-alpine
+    container_name: auth_postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=mysecretpassword
+      - POSTGRES_DB=auth_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - auth-network
+    # HEALTHCHECK: La app esperará hasta que este comando responda "OK"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- REDIS (Actualizado con Healthcheck) ---
+  redis:
+    image: redis:7-alpine
+    container_name: auth_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - auth-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+
+networks:
+  auth-network:
+    driver: bridge
