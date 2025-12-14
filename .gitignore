@@ -1,37 +1,62 @@
-# --- Binarios y Compilados ---
-# Ignoramos el ejecutable final y carpetas de build
-/bin/
-/dist/
-auth-service
-main
+# ===== TERRAFORM RADIOACTIVO =====
+# Estado local (NUNCA debe llegar a Git en repo público)
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/.terragrunt-cache/
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+
+# Variables sensibles (si alguien las crea por error)
+**/terraform.tfvars
+**/secret.tfvars
+**/*.auto.tfvars
+
+# Planes de ejecución (pueden contener secretos en texto plano)
+**/tfplan
+**/*.tfplan
+
+# ===== GO =====
+# Binarios
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
+bin/
+dist/
 
-# --- Archivos de Entorno y Secretos (CRÍTICO) ---
-# NUNCA subir el .env real al repositorio
-.env
-.env.local
-.env.development
-.env.test
+# Tests
+*.test
+*.out
+coverage.txt
+*.coverprofile
 
-# --- IDEs y Editores ---
-# Configuraciones de VSCode, JetBrains, Mac, Windows
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# --- Dependencias de Go ---
-# Generalmente no subimos la carpeta vendor a menos que sea necesario
+# Vendor (si usas go modules, no es necesario)
 vendor/
 
-# --- Docker ---
-# Si mapeamos volúmenes locales en el futuro
-postgres_data/
-redis_data/
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# --- Logs ---
+# ===== DOCKER =====
+.dockerignore
+
+# ===== AWS =====
+# Credenciales (si alguien usa el CLI mal)
+.aws/credentials
+*.pem
+*.key
+
+# ===== OTROS =====
+.DS_Store
 *.log
+.env
+.env.*
+*.local

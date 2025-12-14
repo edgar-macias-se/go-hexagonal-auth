@@ -1,0 +1,62 @@
+
+# ============================================================================
+# TERRAFORM .gitignore
+# ============================================================================
+# Previene que archivos sensibles de Terraform se suban a Git
+# ============================================================================
+
+# === STATE FILES (CONTIENEN SECRETOS) ===
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# === TERRAFORM DIRECTORIES ===
+.terraform/
+.terraform.lock.hcl
+
+# === VARIABLE FILES CON VALORES SENSIBLES ===
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# === CRASH LOGS ===
+crash.log
+crash.*.log
+
+# === OVERRIDE FILES ===
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# === CLI CONFIGURATION ===
+.terraformrc
+terraform.rc
+
+# === SENSITIVE OUTPUT FILES ===
+backend-config.txt
+*-credentials.txt
+*-secrets.txt
+
+# === PLAN FILES (PUEDEN CONTENER SECRETOS) ===
+*.tfplan
+*.plan
+
+# === BACKUP FILES ===
+*.bak
+*~
+
+# === OS SPECIFIC ===
+.DS_Store
+Thumbs.db
+
+# === EDITOR SPECIFIC ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === PERMITIR (Ejemplos y Templates) ===
+!terraform.tfvars.example
+!variables.example.tfvars
+
